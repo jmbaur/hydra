@@ -269,6 +269,8 @@ sub updateJobset {
         badRequest($c, "Dynamic RunCommand is not enabled by the server or the parent project.");
     }
 
+    my $store_uri = trim($c->stash->{params}->{store_uri} // "");
+
     $jobset->update(
         { name => $jobsetName
         , description => trim($c->stash->{params}->{"description"})
@@ -285,6 +287,7 @@ sub updateJobset {
         , schedulingshares => $shares
         , type => $type
         , flake => $flake
+        , store_uri => $store_uri || undef
         });
 
     $jobset->project->jobsetrenames->search({ from_ => $jobsetName })->delete;

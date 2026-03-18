@@ -193,6 +193,16 @@
     </div>
   </div>
 
+  <div class="form-group row">
+    <label class="col-sm-3" for="editjobsetstoreuri">
+      Store URI
+      <small class="form-text text-muted">(overrides the global <code>store_uri</code> for this jobset's builds)</small>
+    </label>
+    <div class="col-sm-9">
+      <input type="text" class="form-control" id="editjobsetstoreuri" name="store_uri" placeholder="e.g. s3://my-bucket?..." [% HTML.attributes(value => jobset.store_uri) %]/>
+    </div>
+  </div>
+
   [% INCLUDE renderJobsetInputs %]
 
   <button id="submit-jobset" type="submit" class="btn btn-primary"><i class="fas fa-check"></i> [% IF !edit %]Create jobset[% ELSE %]Apply changes[% END %]</button>

@@ -161,6 +161,11 @@ __PACKAGE__->table("jobsets");
   default_value: false
   is_nullable: 0
 
+=head2 store_uri
+
+  data_type: 'text'
+  is_nullable: 1
+
 =cut
 
 __PACKAGE__->add_columns(
@@ -215,6 +220,8 @@ __PACKAGE__->add_columns(
   { data_type => "text", is_nullable => 1 },
   "enable_dynamic_run_command",
   { data_type => "boolean", default_value => \"false", is_nullable => 0 },
+  "store_uri",
+  { data_type => "text", is_nullable => 1 },
 );
 
 =head1 PRIMARY KEY
@@ -420,6 +427,7 @@ sub as_json {
         "fetcherrormsg" => $self->get_column("fetcherrormsg") // "",
         "type" => $self->get_column("type") // "",
         "flake" => $self->get_column("flake") // "",
+        "store_uri" => $self->get_column("store_uri") // "",
 
         # boolean_columns
         "enableemail" => $self->get_column("enableemail") ? JSON::MaybeXS::true : JSON::MaybeXS::false,

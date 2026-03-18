@@ -88,6 +88,7 @@ subtest 'Read newly-created jobset "job"' => sub {
      project => "tests",
      schedulingshares => 100,
      starttime => undef,
+     store_uri => "",
      triggertime => undef,
      type => 1
   });
@@ -154,6 +155,7 @@ subtest 'Update jobset "job" to legacy type' => sub {
     project => "tests",
     schedulingshares => 50,
     starttime => undef,
+    store_uri => "",
     triggertime => undef,
     type => 0
   });
